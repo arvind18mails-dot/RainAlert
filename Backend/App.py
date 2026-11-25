@@ -1,10 +1,8 @@
 from flask import Flask
 from flask_cors import CORS
-
 from routes.weather import weather_bp
 from routes.forecast import forecast_bp
 from routes.users import user_bp
-
 from services.scheduler_service import start_scheduler
 
 
