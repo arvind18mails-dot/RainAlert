@@ -3,7 +3,7 @@ import os
 import time
 from datetime import datetime
 
-import scheduler as scheduler
+import schedule as scheduler
 
 from services.weather_service import get_forecast
 from services.air_quality_services import (
@@ -17,8 +17,9 @@ from email_service import send_email
 # CONFIGURATION
 # ==========================================================
 
-USERS_FILE = "users.json"
-ALERT_FILE = "sent_alerts.json"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+USERS_FILE = os.path.join(BASE_DIR, "users.json")
+ALERT_FILE = os.path.join(BASE_DIR, "sent_alerts.json")
 
 # Keep the same alert thresholds as the original RainAlert code.
 HIGH_TEMPERATURE_C = 40

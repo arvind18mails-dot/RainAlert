@@ -1,0 +1,116 @@
+[
+    {
+        "email": "banbari.mail@gmail.com",
+        "city": "sohana",
+        "alert_type": "airQuality",
+        "date": "2026-11-18"
+    },
+    {
+        "email": "pankaj18.mails@gmail.com",
+        "city": "Udhampur",
+        "alert_type": "airQuality",
+        "date": "2026-11-18"
+    },
+    {
+        "email": "g3218141@gmail.com",
+        "city": "mathura",
+        "alert_type": "airQuality",
+        "date": "2026-11-18"
+    },
+    {
+        "email": "bharatsharma156742@gmail.com",
+        "city": "mathura",
+        "alert_type": "airQuality",
+        "date": "2026-11-18"
+    },
+    {
+        "email": "priyanshi.verma0602@gmail.com",
+        "city": "mathura",
+        "alert_type": "airQuality",
+        "date": "2026-11-23"
+    },
+    {
+        "email": "priyanshi.verma0602@gmail.com",
+        "city": "mathura",
+        "alert_type": "airQuality",
+        "date": "2026-12-05"
+    },
+    {
+        "email": "priyanshi.verma0602@gmail.com",
+        "city": "mathura",
+        "alert_type": "airQuality",
+        "date": "2026-12-06"
+    },
+    {
+        "email": "priyanshi.verma0602@gmail.com",
+        "city": "mathura",
+        "alert_type": "airQuality",
+        "date": "2026-12-09"
+    },
+    {
+        "email": "rajpubg1541@gamil.com",
+        "city": "Mathura",
+        "alert_type": "airQuality",
+        "date": "2026-12-09"
+    },
+    {
+        "email": "pankaj18.mails@gmail.com",
+        "city": "Udhampur",
+        "alert_type": "rain",
+        "date": "2026-12-09"
+    },
+    {
+        "email": "pankaj18.mails@gmail.com",
+        "city": "Udhampur",
+        "alert_type": "humidity",
+        "date": "2026-12-09"
+    },
+    {
+        "email": "pankaj18.mails@gmail.com",
+        "city": "Udhampur",
+        "alert_type": "airQuality",
+        "date": "2026-12-09"
+    },
+    {
+        "email": "banbari.mail@gmail.com",
+        "city": "sohana",
+        "alert_type": "rain",
+        "date": "2026-12-09"
+    },
+    {
+        "email": "banbari.mail@gmail.com",
+        "city": "sohana",
+        "alert_type": "airQuality",
+        "date": "2026-12-09"
+    },
+    {
+        "email": "g3218141@gmail.com",
+        "city": "mathura",
+        "alert_type": "airQuality",
+        "date": "2026-12-09"
+    },
+    {
+        "email": "arvind18.mails@gmail.com",
+        "city": "mathura",
+        "alert_type": "airQuality",
+        "date": "2026-12-09"
+    },
+    {
+        "email": "rajpubg1541@gmail.com",
+        "city": "Mathura",
+        "alert_type": "airQuality",
+        "date": "2026-12-09"
+    },
+    {
+        "email": "thakurraj1541@gmail.com",
+        "city": "mathura",
+        "alert_type": "airQuality",
+        "date": "2026-12-09"
+    },
+    {
+        "email": "thakurraj1541@gmail.com",
+        "city": "Agra",
+        "alert_type": "airQuality",
+        "date": "2026-12-09"
+    }
+]

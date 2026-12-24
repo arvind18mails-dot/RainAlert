@@ -1,10 +1,12 @@
 function WeatherCard({ weather }) {
 
-    if (!weather || !weather.current) {
+    if (!weather || !weather.current || !weather.current.main) {
         return <h2>Search city weather</h2>;
     }
 
     const current = weather.current;
+    const description = current.weather?.[0]?.description || "N/A";
+    const windSpeed = current.wind?.speed ?? "N/A";
 
     return (
         <div className="weather-card">
@@ -17,9 +19,9 @@ function WeatherCard({ weather }) {
 
             <p>Humidity: {current.main.humidity}%</p>
 
-            <p>Condition: {current.weather[0].description}</p>
+            <p>Condition: {description}</p>
 
-            <p>Wind Speed: {current.wind.speed} m/s</p>
+            <p>Wind Speed: {windSpeed} m/s</p>
 
         </div>
     );

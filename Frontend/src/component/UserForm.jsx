@@ -1,82 +1,88 @@
 import { useState } from "react";
-import axios from "axios";
+import { saveUser as saveUserApi } from "../Services/weatherApi";
+
+const INITIAL_USER_STATE = {
+    name: "",
+    email: "",
+    city: "",
+
+    rain: true,
+    thunderstorm: false,
+    airQuality: false,
+    temperature: false,
+    humidity: false,
+    wind: false,
+};
 
 function UserForm() {
 
-    const [user, setUser] = useState({
-        name: "",
-        email: "",
-        city: "",
-
-        rain: true,
-        thunderstorm: false,
-        airQuality: false,
-        temperature: false,
-        humidity: false,
-        wind: false
-    });
+    const [user, setUser] = useState(INITIAL_USER_STATE);
+    const [submitting, setSubmitting] = useState(false);
+    const [feedback, setFeedback] = useState({ type: "", text: "" });
 
     const handleChange = (e) => {
-
         const { name, value, type, checked } = e.target;
 
         setUser({
             ...user,
-            [name]: type === "checkbox" ? checked : value
+            [name]: type === "checkbox" ? checked : value,
         });
     };
 
     const saveUser = async (e) => {
-
         e.preventDefault();
 
-        if (user.name.trim() === "") {
-            alert("Please enter your name");
+        const payload = {
+            ...user,
+            name: user.name.trim(),
+            email: user.email.trim(),
+            city: user.city.trim(),
+        };
+
+        if (!payload.name) {
+            setFeedback({ type: "error", text: "Please enter your name." });
             return;
         }
 
-        if (user.email.trim() === "") {
-            alert("Please enter your email");
+        if (!payload.email) {
+            setFeedback({ type: "error", text: "Please enter your email." });
             return;
         }
 
-        if (user.city.trim() === "") {
-            alert("Please enter your city");
+        if (!payload.city) {
+            setFeedback({ type: "error", text: "Please enter your city." });
             return;
         }
+
+        setSubmitting(true);
+        setFeedback({ type: "", text: "" });
 
         try {
+            const response = await saveUserApi(payload);
+            const message =
+                response.data?.message || "Registration Successful!";
 
-            const response = await axios.post(
-                "http://127.0.0.1:5000/save-user",
-                user
-            );
-
-            console.log(response.data);
-
-            alert("Registration Successful!");
-
-            setUser({
-                name: "",
-                email: "",
-                city: "",
-
-                rain: true,
-                thunderstorm: false,
-                airQuality: false,
-                temperature: false,
-                humidity: false,
-                wind: false
-            });
-
+            setFeedback({ type: "success", text: message });
+            setUser(INITIAL_USER_STATE);
         } catch (error) {
-
-            console.log(error);
-
-            alert("Something went wrong");
-
+            console.error(error);
+            const backendMessage = error.response?.data?.error;
+            if (backendMessage) {
+                setFeedback({ type: "error", text: backendMessage });
+            } else if (error.code === "ECONNABORTED") {
+                setFeedback({
+                    type: "error",
+                    text: "Server timed out while waking up. Please try again.",
+                });
+            } else {
+                setFeedback({
+                    type: "error",
+                    text: "Something went wrong. Please try again.",
+                });
+            }
+        } finally {
+            setSubmitting(false);
         }
-
     };
 
     return (
@@ -189,9 +195,22 @@ function UserForm() {
 
                 <br />
 
-                <button type="submit">
-                    Save Preferences
+                <button type="submit" disabled={submitting}>
+                    {submitting ? "Saving..." : "Save Preferences"}
                 </button>
+
+                {feedback.text && (
+                    <p
+                        className={`status-message ${
+                            feedback.type === "error"
+                                ? "status-error"
+                                : "status-success"
+                        }`}
+                        role="alert"
+                    >
+                        {feedback.text}
+                    </p>
+                )}
 
             </form>
 

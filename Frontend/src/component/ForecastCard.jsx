@@ -1,8 +1,16 @@
 function ForecastCard({ forecast }) {
 
-    if (!forecast || !forecast.list) {
+    if (!forecast || !Array.isArray(forecast.list) || forecast.list.length === 0) {
         return null;
     }
+
+    const parseForecastDate = (dtTxt) => {
+        if (!dtTxt) {
+            return null;
+        }
+        const parsed = new Date(dtTxt.replace(" ", "T"));
+        return Number.isNaN(parsed.getTime()) ? null : parsed;
+    };
 
     return (
 
@@ -14,38 +22,40 @@ function ForecastCard({ forecast }) {
 
             <div className="forecast-container">
 
-                {forecast.list.slice(0, 5).map((item, index) => (
+                {forecast.list.slice(0, 5).map((item, index) => {
+                    const date = parseForecastDate(item.dt_txt);
+                    const temp = item.main?.temp ?? "N/A";
+                    const description = item.weather?.[0]?.description || "N/A";
 
-                    <div className="forecast-card" key={index}>
+                    return (
+                        <div className="forecast-card" key={item.dt || index}>
 
-                        <h3>
-                            {new Date(item.dt_txt).toLocaleDateString(
-                                "en-IN",
-                                {
-                                    day: "numeric",
-                                    month: "short"
-                                }
-                            )}
-                        </h3>
+                            <h3>
+                                {date
+                                    ? date.toLocaleDateString("en-IN", {
+                                        day: "numeric",
+                                        month: "short",
+                                    })
+                                    : item.dt_txt}
+                            </h3>
 
-                        <h4>
-                            {new Date(item.dt_txt).toLocaleTimeString(
-                                "en-IN",
-                                {
-                                    hour: "numeric",
-                                    minute: "numeric",
-                                    hour12: true
-                                }
-                            )}
-                        </h4>
+                            <h4>
+                                {date
+                                    ? date.toLocaleTimeString("en-IN", {
+                                        hour: "numeric",
+                                        minute: "numeric",
+                                        hour12: true,
+                                    })
+                                    : ""}
+                            </h4>
 
-                        <p>🌡️ {item.main.temp}°C</p>
+                            <p>🌡️ {temp}°C</p>
 
-                        <p>☁️ {item.weather[0].description}</p>
+                            <p>☁️ {description}</p>
 
-                    </div>
-
-                ))}
+                        </div>
+                    );
+                })}
 
             </div>
 
