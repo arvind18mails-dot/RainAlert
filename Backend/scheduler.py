@@ -11,6 +11,7 @@ from services.air_quality_services import (
     get_air_quality,
 )
 from email_service import send_email
+from cosmos_db import get_all_users
 
 
 # ==========================================================
@@ -18,7 +19,6 @@ from email_service import send_email
 # ==========================================================
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-USERS_FILE = os.path.join(BASE_DIR, "users.json")
 ALERT_FILE = os.path.join(BASE_DIR, "sent_alerts.json")
 
 # Keep the same alert thresholds as the original RainAlert code.
@@ -267,17 +267,12 @@ def check_weather():
     print(f"🕒 Report generated : {started_at.strftime('%d %B %Y, %I:%M:%S %p')}")
     print("📡 Monitoring saved user preferences and local conditions...")
 
-    # Read registered users first.
+    # Read registered users from Cosmos DB.
     try:
-        with open(USERS_FILE, "r", encoding="utf-8") as file:
-            users = json.load(file)
-    except FileNotFoundError:
-        print(f"\n⚠️ User data file '{USERS_FILE}' was not found.")
-        print("   No registered users could be checked.")
-        return
-    except json.JSONDecodeError:
-        print(f"\n⚠️ The '{USERS_FILE}' file contains invalid JSON.")
-        print("   Please check the file format before running the scheduler again.")
+        users = get_all_users()
+    except Exception as error:
+        print("\n❌ Could not fetch registered users from Cosmos DB.")
+        print(f"   Details: {error}")
         return
 
     if not isinstance(users, list) or not users:
